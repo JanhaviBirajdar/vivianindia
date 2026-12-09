@@ -261,6 +261,7 @@ export const InclineDeclineConveyorPage: React.FC = () => {
           subtitle="Systems"
           description="Versatile incline and decline conveyor solutions for multi-level material handling. Our systems provide efficient transportation across different elevations with adjustable angles, robust construction, and reliable performance for various industrial applications requiring vertical material movement."
           backgroundImage={inclineDeclineImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/04/Inclined-Belt-Conveyor.mp4"
         />
         <ProductVideos
           title="Product Videos"

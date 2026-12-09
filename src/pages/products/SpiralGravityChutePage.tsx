@@ -283,6 +283,7 @@ export const SpiralGravityChutePage: React.FC = () => {
           subtitle=""
           description="Advanced SS 304 spiral gravity chutes designed for efficient, cost-effective vertical material transport. Perfect for warehousing, food processing, mining, and agricultural applications requiring reliable, maintenance-free material handling solutions."
           backgroundImage={spiralChuteImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/11/SS-Chute-001.mp4"
         />
         <ProductVideoGrid
           videos={[

@@ -251,6 +251,7 @@ export const ChainConveyorPage: React.FC = () => {
           subtitle=""
           description="Heavy-duty slat chain conveyor systems for robust material handling. Our chain conveyors provide reliable transportation of heavy materials with durable construction, high load capacity, and continuous operation for demanding industrial applications across various sectors."
           backgroundImage={chainConveyorImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/07/WhatsApp-Video-2025-07-01-at-11.20.52.mp4"
         />
         <ProductVideos
           title="Product Videos"

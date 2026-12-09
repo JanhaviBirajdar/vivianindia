@@ -248,11 +248,12 @@ export const TelescopicConveyorPage: React.FC = () => {
       </Helmet>
       <main className="pt-0 bg-background">
         <ProductHero
-          title="Telescopic Conveyor"
+          title="Telescopic Belt Conveyor for Truck and Container Loading"
           subtitle=""
           description="Our telescopic conveyors provide adjustable length capabilities, efficient loading/unloading operations, and space-saving designs perfect for warehouses, distribution centers, and logistics facilities with varying operational requirements. It is provided with options for loading from ground and platform as well."
           backgroundImage={telescopicConveyorImg}
           brochure="https://vivianconveyors.in/wp-content/uploads/2022/02/TELESCOPIC-CONVEYOR-CATALOGUE422-1.pdf"
+          video="https://vivianconveyors.in/wp-content/uploads/2026/10/Vivian-Telescopic-Conveyor-1.mp4"
         />
         <section className="py-16 bg-bg2">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

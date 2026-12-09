@@ -288,6 +288,7 @@ export const OverheadConveyorsPage: React.FC = () => {
           ctaText="Get Quote"
           secondaryCtaText="Download Specs"
           backgroundImage={overheadConveyorsImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/04/Overhead-Conveyor.mp4"
         />
         <ProductVideos
           title="Product Videos"

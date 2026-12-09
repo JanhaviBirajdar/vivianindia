@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/PhoneInput";
 import {
   DEFAULT_COUNTRY_ISO,
-  detectCity,
   detectCountryIso,
+  detectVisitorLocation,
   formatPhoneWithCode,
   getCountryName,
 } from "@/utils/location";
@@ -53,12 +53,21 @@ export const Hero: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
+      const visitorLoc = await detectVisitorLocation();
       const payload = {
         name: formData.name,
         email: formData.email,
         phone: formatPhoneWithCode(formData.countryIso, formData.phone),
-        country: getCountryName(formData.countryIso),
-        city: await detectCity(),
+        country: getCountryName(formData.countryIso) || visitorLoc.country,
+        city: visitorLoc.city,
+        region: visitorLoc.region,
+        location: visitorLoc.location,
+        ...(visitorLoc.latitude !== undefined
+          ? { latitude: visitorLoc.latitude }
+          : {}),
+        ...(visitorLoc.longitude !== undefined
+          ? { longitude: visitorLoc.longitude }
+          : {}),
         source: window.location.hostname,
         form_type: "homepage_hero_form",
         page_location: window.location.href,

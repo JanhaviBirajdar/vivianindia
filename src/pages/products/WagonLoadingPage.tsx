@@ -263,6 +263,7 @@ export const WagonLoadingPage: React.FC = () => {
           subtitle=""
           description="Efficient railway wagon loading and unloading solutions. Our wagon loading systems provide rapid, safe material handling for rail transport with high-capacity operations, automated controls, and robust construction for continuous industrial railway applications."
           backgroundImage={wagonLoadingImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/04/Railway-Wagon-Loading-Conveyor.mp4"
         />
         <section className="py-16 bg-muted">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

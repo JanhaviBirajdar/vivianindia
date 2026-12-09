@@ -268,6 +268,7 @@ export const TractorConveyorPage: React.FC = () => {
           subtitle="Systems"
           description="Mobile tractor-mounted conveyor solutions for agricultural and field operations. Our tractor conveyors provide portable material handling with easy attachment, efficient transportation, and versatile positioning for farming, construction, and outdoor industrial applications."
           backgroundImage={tractorConveyorImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/04/Tractor-Covnveyor-1.mp4"
         />
         <section className="py-16 bg-muted">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

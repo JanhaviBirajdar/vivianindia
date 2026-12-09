@@ -264,6 +264,7 @@ export const MobileConveyorPage: React.FC = () => {
           subtitle=""
           description="Portable conveyor solutions designed for situations when no proper loading dock is available. Our mobile conveyors offer strength, reliability, and versatility for handling materials across different distances and directions with hydraulic systems and custom configurations."
           backgroundImage={mobileConveyorsImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/09/WhatsApp-Video-2025-09-01-at-11.05.09-2.mp4"
         />
         <ProductVideos
           title="Product Videos"

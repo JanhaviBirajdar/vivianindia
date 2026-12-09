@@ -255,6 +255,7 @@ export const VerticalConveyorPage: React.FC = () => {
           subtitle=""
           description="Space-efficient vertical material handling solutions. Our vertical conveyors provide reliable upward transportation of materials with minimal floor space requirements, high capacity operation, and robust construction for continuous industrial applications."
           backgroundImage={verticalConveyorImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/07/WhatsApp-Video-2025-07-13-at-14.11.23.mp4"
         />
         <ProductVideoGrid
           videos={[

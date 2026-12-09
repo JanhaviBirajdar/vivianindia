@@ -271,6 +271,7 @@ export const MultiUtilityConveyorPage: React.FC = () => {
           subtitle=""
           description="Versatile conveyor solutions for diverse material handling applications. Our multi utility conveyors provide flexible, efficient transportation for various industries with customizable configurations, robust construction, and reliable performance across different operational requirements."
           backgroundImage={butterflyConveyorImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/11/Multi-Utility-Conveyor.mp4"
         />
         <section className="py-16 bg-bg2">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

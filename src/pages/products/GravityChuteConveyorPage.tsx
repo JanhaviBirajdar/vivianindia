@@ -280,6 +280,7 @@ export const GravityChuteConveyorPage: React.FC = () => {
           ctaText="Get Quote"
           secondaryCtaText="Download Specs"
           backgroundImage={gravityChuteImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/11/FRP-Chute-with-conveyor.mp4"
         />
         <ProductVideos
           title="Product Videos"

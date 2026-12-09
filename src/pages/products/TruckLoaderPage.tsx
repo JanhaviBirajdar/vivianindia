@@ -273,6 +273,7 @@ export const TruckLoaderPage: React.FC = () => {
           subtitle="Conveyor Systems"
           description="Efficient truck loading conveyor solutions for rapid material handling. Our truck loaders provide fast, safe loading operations with adjustable height, robust construction, and reliable performance for logistics, warehouses, and distribution centers requiring quick turnaround times."
           backgroundImage={truckLoaderImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/04/Truck-Loading-Conveyor.mp4"
         />
         <ProductVideoGrid
           videos={[

@@ -239,9 +239,23 @@ export const COUNTRY_CODES: CountryCode[] = [
 
 export const DEFAULT_COUNTRY_ISO = "IN";
 
+export interface VisitorLocation {
+  city: string;
+  region: string;
+  country: string;
+  countryIso: string;
+  location: string;
+  latitude?: number;
+  longitude?: number;
+}
+
 const COUNTRY_ISO_STORAGE_KEY = "detected_country_iso";
 const CITY_STORAGE_KEY = "detected_city";
+const LOCATION_STORAGE_KEY = "detected_visitor_location";
 const cityPending: { promise: Promise<string> | null } = { promise: null };
+const locationPending: { promise: Promise<VisitorLocation> | null } = {
+  promise: null,
+};
 
 export const getCountryName = (iso: string): string =>
   COUNTRY_CODES.find((c) => c.iso === iso)?.name ?? "";
@@ -268,6 +282,168 @@ const fetchJsonWithTimeout = async (url: string, timeoutMs = 3000): Promise<any>
   }
 };
 
+const formatLocationString = (
+  city: string,
+  region: string,
+  country: string
+): string => [city, region, country].filter(Boolean).join(", ");
+
+export const detectVisitorLocation = async (): Promise<VisitorLocation> => {
+  try {
+    const cached = sessionStorage.getItem(LOCATION_STORAGE_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached) as VisitorLocation;
+      if (parsed && (parsed.city || parsed.country || parsed.location)) {
+        return parsed;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  if (locationPending.promise) return locationPending.promise;
+
+  locationPending.promise = (async () => {
+    let city = "";
+    let region = "";
+    let country = "";
+    let countryIso = "";
+    let latitude: number | undefined;
+    let longitude: number | undefined;
+
+    try {
+      if (
+        navigator.permissions &&
+        navigator.permissions.query &&
+        navigator.geolocation
+      ) {
+        const perm = await navigator.permissions.query({ name: "geolocation" });
+        if (perm && perm.state === "granted") {
+          const pos = await new Promise<GeolocationPosition | null>(
+            (resolve) => {
+              navigator.geolocation.getCurrentPosition(
+                resolve,
+                () => resolve(null),
+                {
+                  timeout: 2500,
+                  maximumAge: 600000,
+                }
+              );
+            }
+          );
+          if (pos && pos.coords) {
+            latitude = pos.coords.latitude;
+            longitude = pos.coords.longitude;
+            const geo = await fetchJsonWithTimeout(
+              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=en`,
+              2500
+            );
+            if (geo) {
+              city = String(geo.city || geo.locality || "").trim();
+              region = String(geo.principalSubdivision || "").trim();
+              country = String(geo.countryName || "").trim();
+              const iso = String(geo.countryCode || "").toUpperCase();
+              if (isKnownCountryIso(iso)) countryIso = iso;
+            }
+          }
+        }
+      }
+    } catch {
+      // ignore
+    }
+
+    if (!city || !country) {
+      const ipData = await fetchJsonWithTimeout("https://ipwho.is/", 3000);
+      if (ipData && ipData.success !== false) {
+        if (!city) city = String(ipData.city || "").trim();
+        if (!region) region = String(ipData.region || "").trim();
+        if (!country) country = String(ipData.country || "").trim();
+        const iso = String(ipData.country_code || "").toUpperCase();
+        if (!countryIso && isKnownCountryIso(iso)) countryIso = iso;
+        if (latitude === undefined && typeof ipData.latitude === "number") {
+          latitude = ipData.latitude;
+        }
+        if (longitude === undefined && typeof ipData.longitude === "number") {
+          longitude = ipData.longitude;
+        }
+      }
+    }
+
+    if (!city || !country) {
+      const geoJs = await fetchJsonWithTimeout(
+        "https://get.geojs.io/v1/ip/geo.json",
+        3000
+      );
+      if (geoJs) {
+        if (!city) city = String(geoJs.city || "").trim();
+        if (!region) region = String(geoJs.region || "").trim();
+        if (!country) country = String(geoJs.country || "").trim();
+        const iso = String(geoJs.country_code || "").toUpperCase();
+        if (!countryIso && isKnownCountryIso(iso)) countryIso = iso;
+        if (latitude === undefined && geoJs.latitude) {
+          const lat = Number(geoJs.latitude);
+          if (!Number.isNaN(lat)) latitude = lat;
+        }
+        if (longitude === undefined && geoJs.longitude) {
+          const lon = Number(geoJs.longitude);
+          if (!Number.isNaN(lon)) longitude = lon;
+        }
+      }
+    }
+
+    if (!city || !country) {
+      const ipApi = await fetchJsonWithTimeout("https://ipapi.co/json/", 3000);
+      if (ipApi && !ipApi.error) {
+        if (!city) city = String(ipApi.city || "").trim();
+        if (!region) region = String(ipApi.region || "").trim();
+        if (!country) country = String(ipApi.country_name || "").trim();
+        const iso = String(ipApi.country_code || "").toUpperCase();
+        if (!countryIso && isKnownCountryIso(iso)) countryIso = iso;
+        if (latitude === undefined && typeof ipApi.latitude === "number") {
+          latitude = ipApi.latitude;
+        }
+        if (longitude === undefined && typeof ipApi.longitude === "number") {
+          longitude = ipApi.longitude;
+        }
+      }
+    }
+
+    if (!countryIso) {
+      countryIso = detectCountryFromLocale() || DEFAULT_COUNTRY_ISO;
+    }
+    if (!country && countryIso) {
+      country = getCountryName(countryIso);
+    }
+
+    const result: VisitorLocation = {
+      city,
+      region,
+      country,
+      countryIso,
+      location: formatLocationString(city, region, country),
+      ...(latitude !== undefined ? { latitude } : {}),
+      ...(longitude !== undefined ? { longitude } : {}),
+    };
+
+    try {
+      if (city) sessionStorage.setItem(CITY_STORAGE_KEY, city);
+      if (countryIso && !sessionStorage.getItem(COUNTRY_ISO_STORAGE_KEY)) {
+        sessionStorage.setItem(COUNTRY_ISO_STORAGE_KEY, countryIso);
+      }
+      if (result.location) {
+        sessionStorage.setItem(LOCATION_STORAGE_KEY, JSON.stringify(result));
+      }
+    } catch {
+      // ignore
+    }
+
+    return result;
+  })().finally(() => {
+    locationPending.promise = null;
+  });
+
+  return locationPending.promise;
+};
+
 export const detectCity = async (): Promise<string> => {
   try {
     const cached = sessionStorage.getItem(CITY_STORAGE_KEY);
@@ -278,60 +454,8 @@ export const detectCity = async (): Promise<string> => {
   if (cityPending.promise) return cityPending.promise;
 
   cityPending.promise = (async () => {
-    let city = "";
-    try {
-      if (navigator.permissions && navigator.permissions.query && navigator.geolocation) {
-        const perm = await navigator.permissions.query({ name: "geolocation" });
-        if (perm && perm.state === "granted") {
-          const pos = await new Promise<GeolocationPosition | null>((resolve) => {
-            navigator.geolocation.getCurrentPosition(resolve, () => resolve(null), {
-              timeout: 2500,
-              maximumAge: 600000,
-            });
-          });
-          if (pos && pos.coords) {
-            const geo = await fetchJsonWithTimeout(
-              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=en`,
-              2500
-            );
-            if (geo) city = String(geo.city || geo.locality || "").trim();
-          }
-        }
-      }
-    } catch {
-      // ignore
-    }
-
-    if (!city) {
-      const ipData = await fetchJsonWithTimeout("https://ipwho.is/", 3000);
-      if (ipData && ipData.success !== false) {
-        city = String(ipData.city || "").trim();
-        const iso = String(ipData.country_code || "").toUpperCase();
-        if (isKnownCountryIso(iso)) {
-          try {
-            if (!sessionStorage.getItem(COUNTRY_ISO_STORAGE_KEY)) {
-              sessionStorage.setItem(COUNTRY_ISO_STORAGE_KEY, iso);
-            }
-          } catch {
-            // ignore
-          }
-        }
-      }
-    }
-
-    if (!city) {
-      const geoJs = await fetchJsonWithTimeout("https://get.geojs.io/v1/ip/geo.json", 3000);
-      if (geoJs) city = String(geoJs.city || "").trim();
-    }
-
-    if (city) {
-      try {
-        sessionStorage.setItem(CITY_STORAGE_KEY, city);
-      } catch {
-        // ignore
-      }
-    }
-    return city;
+    const loc = await detectVisitorLocation();
+    return loc.city;
   })().finally(() => {
     cityPending.promise = null;
   });

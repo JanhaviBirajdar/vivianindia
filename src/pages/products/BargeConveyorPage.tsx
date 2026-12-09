@@ -273,6 +273,7 @@ export const BargeConveyorPage: React.FC = () => {
           ctaText="Get Marine Quote"
           secondaryCtaText="Download Specs"
           backgroundImage={bargeConveyorImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/04/Ship-Loading-_-Barge-Conveyor.mp4"
         />
         <section className="py-16 bg-bg2">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

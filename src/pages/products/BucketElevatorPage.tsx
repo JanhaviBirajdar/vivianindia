@@ -261,6 +261,7 @@ export const BucketElevatorPage: React.FC = () => {
           subtitle=""
           description="Vertical conveying solutions for bulk materials. Our bucket elevators provide efficient vertical transportation of granular and powdered materials with high capacity, minimal space requirements, and reliable continuous operation for various industrial applications."
           backgroundImage={bucketElevatorImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/05/WhatsApp-Video-2025-05-19-at-14.02.31.mp4"
         />
         <ProductVideoGrid
           videos={[

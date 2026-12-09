@@ -262,6 +262,7 @@ export const BagDiverterPage: React.FC = () => {
           subtitle=""
           description="Vertical conveying solutions for bulk materials. Our Bag Diverters provide efficient vertical transportation of granular and powdered materials with high capacity, minimal space requirements, and reliable continuous operation for various industrial applications."
           backgroundImage={bucketElevatorImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2026/10/bag-diverter-with-truck-loading-1.mp4"
         />
         <ProductVideoGrid
           title="Product Videos"

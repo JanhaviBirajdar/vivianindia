@@ -1,3 +1,4 @@
+import butterflyConveyorImg from "@/assets/ButterflyConveyor.png";
 import React, { useState } from "react";
 import { PageLayout } from "@/components/PageLayout";
 import { Helmet } from "react-helmet-async";
@@ -250,9 +251,11 @@ export const ButterflyConveyorPage: React.FC = () => {
       </Helmet>
       <main className="pt-0 bg-background">
         <ProductHero
+          backgroundImage={butterflyConveyorImg}
           title="Butterfly Conveyor"
           subtitle=""
           description="A specialized type of conveyor system designed with two conveyor belts arranged in a butterfly shape. This configuration allows for materials to move in multiple directions, facilitating versatile sorting, merging, or distribution of items. Commonly used in logistics and material handling applications where items need to be redirected or sorted efficiently."
+          video="https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor001.mp4"
         />
         <ProductVideos
           videos={[

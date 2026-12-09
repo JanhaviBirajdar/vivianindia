@@ -252,6 +252,7 @@ export const BagStackerPage: React.FC = () => {
           subtitle="Conveyor"
           description="We design and build bag stackers for loading bags into godowns or vehicles for any further transportation. Cereals, sugar, grain, and sugar bags are all handled with a stacker. It saves time and money by reducing staff."
           backgroundImage={bagsStackerImg}
+          video="https://vivianconveyors.in/wp-content/uploads/2025/11/Bag-Stacker-Conveyor.mp4"
         />
         <section className="py-16 bg-bg2">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
