@@ -212,6 +212,16 @@ const videoCategories: Record<string, VideoCategory> = {
       "https://vivianconveyors.in/wp-content/uploads/2026/10/Vivian-Bag-stacker-Video-1.mp4",
     ],
   },
+  "trough-conveyor": {
+    title: "Trough Conveyor Videos",
+    description:
+      "Trough belt conveyor systems for efficient bulk and packaged material handling.",
+    videos: [
+      "https://vivianconveyors.in/wp-content/uploads/2026/10/trough-belt-conveyor-food-grade-belt3-1.mp4",
+      "https://vivianconveyors.in/wp-content/uploads/2026/10/trough-belt-conveyor-food-grade-belt1-1.mp4",
+      "https://vivianconveyors.in/wp-content/uploads/2026/10/trough-belt-conveyor-food-grade-belt-1.mp4",
+    ],
+  },
   "trough-stacker": {
     title: "Trough Stacker Videos",
     description:

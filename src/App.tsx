@@ -188,7 +188,7 @@ export function App() {
 
           <Route path="/blog" element={<BlogPage />} />
           <Route
-            path="2025/05/02/best-conveyor-manufacturers-in-pune"
+            path="/2025/05/02/best-conveyor-manufacturers-in-pune"
             element={<BestConveyorManufacturersInPunePost />}
           />
           <Route
@@ -406,6 +406,10 @@ export function App() {
           />
           <Route
             path="/2025/09/02/kiln-brick-conveyor"
+            element={<KilnBrickConveyorPost />}
+          />
+          <Route
+            path="/2025/09/01/kiln-bricks-conveyor"
             element={<KilnBrickConveyorPost />}
           />
           <Route

@@ -5,10 +5,23 @@ import { Link } from "react-router-dom";
 import { BlogCTA } from "@/components/BlogCTA";
 import { Footer } from "@/components/Footer";
 
+interface BlogPostSummary {
+  id: number;
+  title: string;
+  excerpt: string;
+  category: string;
+  readTime: number;
+  publishDate: string;
+  slug: string;
+  image: string;
+  url: string;
+  tags: string[];
+}
+
 export const BlogPage: React.FC = () => {
-  const [t, s] = useState(1),
-    n = 10,
-    i = [
+  const [currentPage, setCurrentPage] = useState(1);
+  const postsPerPage = 10;
+  const allPosts: BlogPostSummary[] = [
       ...buyingGuides.map((g, idx) => ({
         id: 101 + idx,
         title: g.title,
@@ -948,14 +961,16 @@ export const BlogPage: React.FC = () => {
         url: "https://vivianconveyors.in/2022/11/23/bag-conveyor/",
         tags: ["uncategorized", "bag", "conveyor"],
       },
-    ],
-    a = Math.ceil(i.length / n),
-    r = (t - 1) * n,
-    o = r + n,
-    l = i.slice(r, o),
-    c = (d) => {
-      (s(d), window.scrollTo({ top: 0, behavior: "smooth" }));
-    };
+  ];
+
+  const totalPages = Math.ceil(allPosts.length / postsPerPage);
+  const startIndex = (currentPage - 1) * postsPerPage;
+  const currentPosts = allPosts.slice(startIndex, startIndex + postsPerPage);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   return (
     <div className="min-h-screen bg-bg2">
       <Navbar />
@@ -972,7 +987,7 @@ export const BlogPage: React.FC = () => {
         </div>
         <section className="py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {i.length === 0 ? (
+            {allPosts.length === 0 ? (
               <div className="text-center py-12">
                 <svg
                   className="mx-auto h-16 w-16 text-foreground mb-4"
@@ -1003,17 +1018,20 @@ export const BlogPage: React.FC = () => {
               </div>
             ) : (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {l.map((d) => (
+                {currentPosts.map((post) => (
                   <article
                     className="bg-card rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
-                    key={d.id}
+                    key={post.id}
                   >
                     <div className="h-48 bg-muted relative overflow-hidden">
-                      <Link to={`/${d.slug}`} className="block w-full h-full">
-                        {d.image ? (
+                      <Link
+                        to={`/${post.slug}`}
+                        className="block w-full h-full"
+                      >
+                        {post.image ? (
                           <img
-                            src={d.image}
-                            alt={d.title}
+                            src={post.image}
+                            alt={post.title}
                             className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                           />
                         ) : (
@@ -1036,24 +1054,24 @@ export const BlogPage: React.FC = () => {
                     <div className="p-6">
                       <h2 className="text-xl font-bold text-foreground mb-3 line-clamp-2">
                         <Link
-                          to={`/${d.slug}`}
+                          to={`/${post.slug}`}
                           className="hover:text-primary transition-colors"
                         >
-                          {d.title}
+                          {post.title}
                         </Link>
                       </h2>
                       <p className="text-foreground mb-4 line-clamp-3">
-                        {d.excerpt}
+                        {post.excerpt}
                       </p>
                       <div className="flex items-center justify-between text-sm text-foreground/80 mb-4">
-                        <span>{d.publishDate}</span>
+                        <span>{post.publishDate}</span>
                         <span>
-                          {d.readTime}
+                          {post.readTime}
                           {" min read"}
                         </span>
                       </div>
                       <Link
-                        to={`/${d.slug}`}
+                        to={`/${post.slug}`}
                         className="inline-flex items-center text-primary hover:text-primary/80 transition-colors font-medium"
                       >
                         Read More
@@ -1076,31 +1094,31 @@ export const BlogPage: React.FC = () => {
                 ))}
               </div>
             )}
-            {a > 1 && (
+            {totalPages > 1 && (
               <div className="flex justify-center items-center mt-12 space-x-2">
                 <button
-                  onClick={() => c(t - 1)}
-                  disabled={t === 1}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${t === 1 ? "bg-bg3 text-foreground opacity-50 cursor-not-allowed" : "bg-bg3 text-foreground hover:bg-primary hover:text-white"}`}
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${currentPage === 1 ? "bg-bg3 text-foreground opacity-50 cursor-not-allowed" : "bg-bg3 text-foreground hover:bg-primary hover:text-white"}`}
                 >
                   Previous
                 </button>
-                {Array.from({ length: a }, (d, u) => {
-                  const h = u + 1;
+                {Array.from({ length: totalPages }, (_, idx) => {
+                  const pageNum = idx + 1;
                   return (
                     <button
-                      onClick={() => c(h)}
-                      className={`px-4 py-2 rounded-lg font-medium transition-colors ${t === h ? "bg-primary text-white" : "bg-bg3 text-foreground hover:bg-primary hover:text-white"}`}
-                      key={h}
+                      onClick={() => handlePageChange(pageNum)}
+                      className={`px-4 py-2 rounded-lg font-medium transition-colors ${currentPage === pageNum ? "bg-primary text-white" : "bg-bg3 text-foreground hover:bg-primary hover:text-white"}`}
+                      key={pageNum}
                     >
-                      {h}
+                      {pageNum}
                     </button>
                   );
                 })}
                 <button
-                  onClick={() => c(t + 1)}
-                  disabled={t === a}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${t === a ? "bg-bg3 text-foreground opacity-50 cursor-not-allowed" : "bg-bg3 text-foreground hover:bg-primary hover:text-white"}`}
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${currentPage === totalPages ? "bg-bg3 text-foreground opacity-50 cursor-not-allowed" : "bg-bg3 text-foreground hover:bg-primary hover:text-white"}`}
                 >
                   Next
                 </button>
