@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
+import { PhoneInput } from "@/components/PhoneInput";
 import {
   DEFAULT_COUNTRY_ISO,
   detectCountryIso,
@@ -18,18 +19,27 @@ export const VideoInquiryModal: React.FC<VideoInquiryModalProps> = ({
   open,
   onClose,
 }) => {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [countryIso, setCountryIso] = useState(DEFAULT_COUNTRY_ISO);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    countryIso: DEFAULT_COUNTRY_ISO,
+    phone: "",
+  });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const detectedIsoRef = useRef(DEFAULT_COUNTRY_ISO);
+  const userChangedCountryRef = useRef(false);
 
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
     detectCountryIso().then((iso) => {
-      if (!cancelled) setCountryIso(iso);
+      if (cancelled) return;
+      detectedIsoRef.current = iso;
+      if (!userChangedCountryRef.current) {
+        setFormData((prev) => ({ ...prev, countryIso: iso }));
+      }
     });
     return () => {
       cancelled = true;
@@ -44,23 +54,27 @@ export const VideoInquiryModal: React.FC<VideoInquiryModalProps> = ({
     onClose();
   };
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCountryChange = (iso: string) => {
+    userChangedCountryRef.current = true;
+    setFormData((prev) => ({ ...prev, countryIso: iso }));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
     try {
       const visitorLoc = await detectVisitorLocation();
-      const iso = visitorLoc.countryIso || countryIso;
-      const trimmedPhone = phone.trim();
-      const formattedPhone = trimmedPhone.startsWith("+")
-        ? trimmedPhone
-        : formatPhoneWithCode(iso, trimmedPhone);
-
       const payload = {
-        name,
-        email: "",
-        phone: formattedPhone,
-        country: visitorLoc.country || getCountryName(iso),
+        name: formData.name,
+        email: formData.email,
+        phone: formatPhoneWithCode(formData.countryIso, formData.phone),
+        country: getCountryName(formData.countryIso) || visitorLoc.country,
         city: visitorLoc.city,
         region: visitorLoc.region,
         location: visitorLoc.location,
@@ -87,8 +101,13 @@ export const VideoInquiryModal: React.FC<VideoInquiryModalProps> = ({
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
-        setName("");
-        setPhone("");
+        userChangedCountryRef.current = false;
+        setFormData({
+          name: "",
+          email: "",
+          countryIso: detectedIsoRef.current,
+          phone: "",
+        });
         onClose();
       }, 2500);
     } catch (err) {
@@ -137,19 +156,32 @@ export const VideoInquiryModal: React.FC<VideoInquiryModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4">
             <input
               type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
               required
               placeholder="Your Name"
               className="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
             />
             <input
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Your Email"
+              className="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+            />
+            <PhoneInput
+              countryIso={formData.countryIso}
+              value={formData.phone}
+              onCountryChange={handleCountryChange}
+              onPhoneChange={(phone) =>
+                setFormData((prev) => ({ ...prev, phone }))
+              }
               required
               placeholder="Your Phone"
-              className="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              selectClassName="px-3 py-3 bg-gray-100 border border-gray-200 rounded-lg text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+              inputClassName="flex-1 min-w-0 px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
             />
             <button
               type="submit"
