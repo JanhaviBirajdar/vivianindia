@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { VideoInquiryModal } from "@/components/VideoInquiryModal";
 
 interface LazyVideoProps {
   video?: string;
@@ -22,6 +23,7 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
   const modalVideoRef = useRef<HTMLVideoElement | null>(null);
   const [paused, setPaused] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
 
   const start = typeof videoStart === "number" ? videoStart : 0;
   const end = typeof videoEnd === "number" ? videoEnd : start + 3;
@@ -61,6 +63,7 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
       modalVideoRef.current.pause();
       modalVideoRef.current.currentTime = 0;
     }
+    setInquiryOpen(true);
   };
 
   if (!video) {
@@ -209,6 +212,11 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
           </div>,
           document.body
         )}
+
+      <VideoInquiryModal
+        open={inquiryOpen}
+        onClose={() => setInquiryOpen(false)}
+      />
     </div>
   );
 };

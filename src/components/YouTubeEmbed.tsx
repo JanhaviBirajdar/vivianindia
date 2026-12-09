@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
+import { VideoInquiryModal } from "@/components/VideoInquiryModal";
 
 export const isYouTubeUrl = (url?: string): boolean => {
   if (!url) return false;
@@ -28,8 +29,14 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
   className,
 }) => {
   const [modalOpen, setModalOpen] = useState(false);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
   const videoId = extractYouTubeId(videoUrl);
   if (!videoId) return null;
+
+  const closeModal = () => {
+    setModalOpen(false);
+    setInquiryOpen(true);
+  };
 
   const modalSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
   const previewSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&modestbranding=1&rel=0&showinfo=0&enablejsapi=1`;
@@ -112,7 +119,7 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
               justifyContent: "center",
               padding: 0,
             }}
-            onClick={() => setModalOpen(false)}
+            onClick={closeModal}
           >
             {title && (
               <div
@@ -157,7 +164,7 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
             >
               <button
                 aria-label="Close"
-                onClick={() => setModalOpen(false)}
+                onClick={closeModal}
                 style={{
                   position: "absolute",
                   top: 8,
@@ -191,6 +198,11 @@ export const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
           </div>,
           document.body
         )}
+
+      <VideoInquiryModal
+        open={inquiryOpen}
+        onClose={() => setInquiryOpen(false)}
+      />
     </div>
   );
 };

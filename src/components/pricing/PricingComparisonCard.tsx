@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Play, X } from "lucide-react";
+import { VideoInquiryModal } from "@/components/VideoInquiryModal";
 
 export interface PricingComparisonItem {
   header: string;
@@ -13,6 +14,7 @@ export const PricingComparisonCard: React.FC<{
   index?: number;
 }> = ({ data }) => {
   const [modalVideo, setModalVideo] = useState<string | null>(null);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const getYouTubeId = (url?: string): string | null => {
@@ -140,7 +142,10 @@ export const PricingComparisonCard: React.FC<{
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
           <div className="relative w-full max-w-3xl">
             <button
-              onClick={() => setModalVideo(null)}
+              onClick={() => {
+                setModalVideo(null);
+                setInquiryOpen(true);
+              }}
               className="absolute -top-12 right-0 text-foreground hover:text-primary transition-colors"
             >
               <X size={32} />
@@ -170,6 +175,11 @@ export const PricingComparisonCard: React.FC<{
           </div>
         </div>
       )}
+
+      <VideoInquiryModal
+        open={inquiryOpen}
+        onClose={() => setInquiryOpen(false)}
+      />
     </>
   );
 };
