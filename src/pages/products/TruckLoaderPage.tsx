@@ -286,6 +286,17 @@ export const TruckLoaderPage: React.FC = () => {
             "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Loading-Box-1.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2026/11/WhatsApp-Video-2026-11-04-at-6.08.39-PM-1.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2026/10/Vivian-paper-bundle-truck-loading-conveyor-360P-1.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Unloading-with-Mobile-Convyor.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Unloading-Bags.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Unloading-Bags-1.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Loading-Bags.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-loading-Rolls.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Loading-Oil-Tin.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Loading-Loose-Material.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Loading-Bags-1.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Loading-Bricks.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Truck-Loader-Cum-Stacker.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2026/10/Platform-Vivian-Truck-Loading-Conveyor-1.mp4",
           ]}
           title="Product Videos"
           subtitle="Watch our truck loaders and unloaders in action for efficient material handling operations"

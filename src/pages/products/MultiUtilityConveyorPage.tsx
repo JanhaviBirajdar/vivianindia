@@ -288,10 +288,16 @@ export const MultiUtilityConveyorPage: React.FC = () => {
               {[
                 "https://vivianconveyors.in/wp-content/uploads/2025/11/Multi-Utility-Conveyor.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/11/Multi-Utility-Conveyor-3.mp4",
-                "https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor--Multi-Utility.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor-%EF%80%A2-Multi-Utility.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/05/WhatsApp-Video-2025-05-23-at-16.54.50.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/05/WhatsApp-Video-2025-05-23-at-16.54.51.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/06/WhatsApp-Video-2025-06-09-at-11.13.23.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/MultiUtility-Conveyor.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Multi-Utility-Conveyor.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Multi-Utility-Conveyor-1.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor001.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor-001-1.mp4",
               ].map((n, i) => (
                 <div
                   className="bg-card rounded-lg overflow-hidden border border-border hover:border-primary transition-colors duration-300 relative h-48"

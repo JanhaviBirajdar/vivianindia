@@ -318,6 +318,7 @@ export const OverheadConveyorsPage: React.FC = () => {
               description:
                 "Detailed overview of overhead conveyor system features and applications",
             },
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Overhead-Conveyor.mp4",
           ]}
           altPrefix="Overhead Conveyor System"
         />

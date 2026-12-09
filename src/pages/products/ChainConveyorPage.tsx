@@ -263,6 +263,7 @@ export const ChainConveyorPage: React.FC = () => {
             "https://vivianconveyors.in/wp-content/uploads/2026/10/VIDEO-2026-10-19-18-05-02.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2026/10/VIDEO-2026-10-19-18-31-35.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2026/10/VIDEO-2026-10-19-18-32-24.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2026/10/VIDEO-2026-10-19-18-02-38.mp4",
           ]}
           altPrefix="Chain Conveyor Video"
         />

@@ -277,6 +277,13 @@ export const TelescopicConveyorPage: React.FC = () => {
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/Telescopic-Gravity-Roller-Conveyors-1.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/Telescopic-Conveyor-Icecream-Crates.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/Telescopic-conveyor.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/03/Telescopic-Conveyor-1.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Telescopic-Conveyor-Vivian-Conveyors-India.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Telescopic-Conveyor-1.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Telescopic-Conveyor-4.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Telescopic-Belt-Conveyor-for-Cement-Bags-Handling.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Telescopic-conveyor.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Telescopic-Conveyor-Box-.mp4",
               ].map((n, i) => (
                 <div
                   className="bg-card rounded-lg overflow-hidden border border-border hover:border-primary transition-colors duration-300 relative h-48"

@@ -280,12 +280,14 @@ export const WagonLoadingPage: React.FC = () => {
               {[
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/Railway-Wagon-Loading-Conveyor.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/videoplayback-1.mp4",
-                "https://vivianconveyors.in/wp-content/uploads/2025/04/Railway-Wagon-Loading-Conveyor.mp4",
-                "https://vivianconveyors.in/wp-content/uploads/2025/04/videoplayback-2.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/videoplayback-2.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/Loose-Grain-Handling-Wagon-Unloading-.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/Loose-Grain-Handling.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/04/Rail-Wagon-Unloading-truck.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/videoplayback-3.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Wagon-Unloading-Conveyor.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Wagon-Unloading-Conveyor-3mp4.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/11/Wagon-Loading-Conveyor.mp4",
               ].map((n, i) => (
                 <div
                   className="bg-card rounded-lg overflow-hidden border border-border hover:border-primary transition-colors duration-300 relative h-48"

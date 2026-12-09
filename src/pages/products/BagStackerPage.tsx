@@ -276,6 +276,10 @@ export const BagStackerPage: React.FC = () => {
                 "https://vivianconveyors.in/wp-content/uploads/2025/06/WhatsApp-Video-2025-06-09-at-11.14.19.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2025/06/WhatsApp-Video-2025-06-09-at-11.14.03.mp4",
                 "https://vivianconveyors.in/wp-content/uploads/2026/10/Vivian-box-stacker-video-1.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Bag-Stacker.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Hydraulic-belt-Stacker-20-Feet-Delivery-Height.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2025/04/Hydraulic-Belt-Stacker-Vivian-Conveyors-1.mp4",
+                "https://vivianconveyors.in/wp-content/uploads/2026/10/Vivian-Bag-stacker-Video-1.mp4",
               ].map((n, i) => (
                 <div
                   className="bg-card rounded-lg overflow-hidden border border-border hover:border-primary transition-colors duration-300 relative h-48"

@@ -288,6 +288,8 @@ export const GravityChuteConveyorPage: React.FC = () => {
           videos={[
             "https://vivianconveyors.in/wp-content/uploads/2025/11/FRP-Chute-with-conveyor.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2025/11/FRP-Chute-.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/04/FRP-Gravity-Spiral-Chute.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2024/04/WhatsApp-Video-2024-04-08-at-15.56.33.mp4",
           ]}
           altPrefix="Gravity Chute Conveyor"
         />

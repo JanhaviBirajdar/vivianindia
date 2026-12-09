@@ -276,6 +276,10 @@ export const InclineDeclineConveyorPage: React.FC = () => {
             "https://vivianconveyors.in/wp-content/uploads/2025/04/Incline-Conveyor-1.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2026/10/Decline-Conveyor-Reliance-1-1.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2026/10/Biscuit-Incline-Decline-Conveyor-1.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Decline-Conveyor-02.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Decline-Unloading-Conveyor.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Incline-Conveyor-01.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2026/10/Biscuit-Incline-Conveyor2-1.mp4-1.mp4",
           ]}
           altPrefix="Incline Decline Conveyor"
         />

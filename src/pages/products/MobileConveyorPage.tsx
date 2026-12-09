@@ -279,6 +279,17 @@ export const MobileConveyorPage: React.FC = () => {
             "https://vivianconveyors.in/wp-content/uploads/2026/10/WhatsApp-Video-2026-10-28-at-4.42.38-PM-1.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2026/10/WhatsApp-Video-2026-10-28-at-4.42.38-PM.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2026/10/WhatsApp-Video-2026-10-28-at-4.42.37-PM.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/04/Mobile-Conveyor-3.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/04/Mobile-Conveyor-2.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/04/Mobile-Conveyor-1.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Mobile-Conveyor-Bag-Stacking-001.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Mobile-Conveyor-01.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Mobile-Conveyor-with-Butterfly-Conveyor.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Mobile-Conveyor01.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Mobile-Conveyor03.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2025/11/Mobile-Conveyor-Bag-Turning.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2026/10/WhatsApp-Video-2026-10-28-at-4.36.57-PM.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2026/10/WhatsApp-Video-2026-10-28-at-4.36.56-PM.mp4",
           ]}
           altPrefix="Mobile Conveyor"
         />

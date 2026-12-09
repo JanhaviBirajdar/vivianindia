@@ -265,30 +265,15 @@ export const BagDiverterPage: React.FC = () => {
           video="https://vivianconveyors.in/wp-content/uploads/2026/10/bag-diverter-with-truck-loading-1.mp4"
         />
         <ProductVideoGrid
+          videos={[
+            "https://vivianconveyors.in/wp-content/uploads/2026/10/bag-diverter-with-truck-loading-1.mp4",
+            "https://vivianconveyors.in/wp-content/uploads/2026/10/Bag-Diverter-1.mp4",
+          ]}
+
           title="Product Videos"
           subtitle="Watch our Bag Diverters in action for vertical material handling applications"
           altPrefix="Bag Diverter Video"
         />
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-5 ml-5">
-          {[
-            "https://vivianconveyors.in/wp-content/uploads/2026/10/bag-diverter-with-truck-loading-1.mp4",
-            "https://vivianconveyors.in/wp-content/uploads/2026/10/Bag-Diverter-1.mp4",
-          ].map((n, i) => (
-            <div
-              className="bg-card rounded-lg overflow-hidden border border-border hover:border-primary transition-colors duration-300 relative h-48"
-              key={i}
-            >
-              <LazyVideo
-                video={n}
-                image="https://cdn-ildepmh.nitrocdn.com/urwRYULOIQxxJuPXPJHqahypnwpnhLsv/assets/images/optimized/rev-38a090e/https://vivianconveyors.in/wp-content/uploads/2024/01/telescopic-conveyor.jpeg"
-                alt={`Telescopic Conveyor Video ${i + 1}`}
-                className="w-full h-full object-cover"
-                videoStart={3}
-                videoEnd={8}
-              />
-            </div>
-          ))}
-        </div>
         <ProductOverview
           product="Bag Diverters"
           heading="Why Choose Our Bag Diverters"
