@@ -155,7 +155,7 @@ export const Navbar: React.FC = () => {
                     >
                       <div
                         className={`grid ${item.name === "Products" || item.name === "Videos"
-                          ? "grid-cols-4 grid-rows-6 grid-flow-col"
+                          ? "grid-cols-4 grid-rows-[repeat(6,auto)] grid-flow-col items-start"
                           : "grid-cols-2"
                           } gap-1 p-6`}
                       >
