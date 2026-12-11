@@ -11,51 +11,51 @@ interface NavItem {
 
 const productItems = [
   { name: "Telescopic Conveyor", href: "/telescopic-conveyor" },
-  { name: "Multi Utility Conveyor", href: "/multi-utility-conveyor" },
-  { name: "Tractor Conveyor", href: "/tractor-conveyor" },
-  { name: "Stainless Steel Spiral Gravity Chute", href: "/spiral-gravity-chute" },
-  { name: "Gravity Chute Conveyor", href: "/gravity-chute-conveyor" },
-  { name: "Mobile Conveyor", href: "/mobile-conveyor" },
-  { name: "Incline Decline Belt Conveyor", href: "/incline-decline-conveyor" },
-  { name: "Wagon Loading / Unloading", href: "/wagon-loading-unloading" },
-  { name: "Crushing & Screening Plant", href: "/crushing-screening-plant" },
-  { name: " Slat Chain Conveyor", href: "/chain-conveyor" },
   { name: "Truck Loader", href: "/truck-loader" },
-  { name: "Vertical Conveyor", href: "/vertical-conveyor" },
-  { name: "Barge Conveyor", href: "/barge-conveyor" },
-  { name: "Overband Magnetic Separator", href: "/overband-magnetic-separator" },
-  { name: "Bag Diverter", href: "/bag-diverter" },
   { name: "Bag Stacker", href: "/bag-stacker" },
+  { name: "Mobile Conveyor", href: "/mobile-conveyor" },
+  { name: "Multi Utility Conveyor", href: "/multi-utility-conveyor" },
+  { name: "Bag Diverter", href: "/bag-diverter" },
+  { name: "Incline Decline Belt Conveyor", href: "/incline-decline-conveyor" },
   { name: "Trough Conveyor", href: "/trough-conveyor" },
-  { name: "Screw Conveyors", href: "/screw-conveyor" },
-  { name: "Bucket Elevator", href: "/bucket-elevator" },
-  { name: "Overhead Conveyors", href: "/overhead-conveyors" },
   { name: "Butterfly Conveyor", href: "/butterfly-conveyor" },
+  { name: "Overhead Conveyors", href: "/overhead-conveyors" },
+  { name: "Gravity Chute Conveyor", href: "/gravity-chute-conveyor" },
+  { name: "Stainless Steel Spiral Gravity Chute", href: "/spiral-gravity-chute" },
+  { name: "Slat Chain Conveyor", href: "/chain-conveyor" },
+  { name: "Bucket Elevator", href: "/bucket-elevator" },
+  { name: "Vertical Conveyor", href: "/vertical-conveyor" },
+  { name: "Screw Conveyors", href: "/screw-conveyor" },
+  { name: "Wagon Loading / Unloading", href: "/wagon-loading-unloading" },
+  { name: "Overband Magnetic Separator", href: "/overband-magnetic-separator" },
+  { name: "Tractor Conveyor", href: "/tractor-conveyor" },
+  { name: "Barge Conveyor", href: "/barge-conveyor" },
+  { name: "Crushing & Screening Plant", href: "/crushing-screening-plant" },
 ];
 
 const videoItems = [
   { name: "Telescopic Conveyor", href: "/telescopic-conveyor-videos" },
-  { name: "Multi Utility Conveyor", href: "/multiutility-conveyor-videos" },
-  { name: "Mobile Conveyor", href: "/mobile-conveyor-videos" },
-  { name: "Wagon Loading/Unloading", href: "/wagon-loading-unloading-videos" },
-  { name: "Gravity Chute Conveyor", href: "/gravity-chute-conveyor-videos" },
-  { name: "Overhead Conveyor", href: "/overhead-conveyor-videos" },
-  { name: "Overband Magnetic Separator", href: "/overband-magnetic-separator-videos" },
-  { name: "Incline Decline Conveyor", href: "/incline-decline-conveyor-videos" },
   { name: "Truck Loader", href: "/truck-loader-videos" },
-  { name: "Tractor Conveyor", href: "/tractor-conveyor-videos" },
-  { name: "Slat Chain Conveyor", href: "/slat-chain-conveyor-videos" },
   { name: "Bag Stacker", href: "/bag-stacker-videos" },
+  { name: "Mobile Conveyor", href: "/mobile-conveyor-videos" },
+  { name: "Multi Utility Conveyor", href: "/multiutility-conveyor-videos" },
+  { name: "Bag Diverter", href: "/bag-diverter-videos" },
+  { name: "Incline Decline Conveyor", href: "/incline-decline-conveyor-videos" },
   { name: "Trough Conveyor", href: "/trough-conveyor-videos" },
+  { name: "Butterfly Conveyor", href: "/butterfly-conveyor-videos" },
+  { name: "Overhead Conveyor", href: "/overhead-conveyor-videos" },
+  { name: "Gravity Chute Conveyor", href: "/gravity-chute-conveyor-videos" },
   {
     name: "SS Spiral Gravity Chute",
     href: "/stainless-steel-spiral-gravity-chute-videos",
   },
+  { name: "Slat Chain Conveyor", href: "/slat-chain-conveyor-videos" },
   { name: "Bucket Elevator", href: "/bucket-elevator-videos" },
-  { name: "Barge/Ship Loading", href: "/barge-ship-loading-videos" },
   { name: "Vertical Conveyor", href: "/vertical-conveyor-videos" },
-  { name: "Butterfly Conveyor", href: "/butterfly-conveyor-videos" },
-  { name: "Bag Diverter", href: "/bag-diverter-videos" },
+  { name: "Wagon Loading/Unloading", href: "/wagon-loading-unloading-videos" },
+  { name: "Overband Magnetic Separator", href: "/overband-magnetic-separator-videos" },
+  { name: "Tractor Conveyor", href: "/tractor-conveyor-videos" },
+  { name: "Barge/Ship Loading", href: "/barge-ship-loading-videos" },
   { name: "Other Conveyor", href: "/other-conveyor-videos" },
 ];
 
@@ -148,19 +148,15 @@ export const Navbar: React.FC = () => {
                     </button>
 
                     <div
-                      className={`absolute left-1/2 transform -translate-x-1/2 ${item.name === "Products"
+                      className={`absolute left-1/2 transform -translate-x-1/2 ${item.name === "Products" || item.name === "Videos"
                         ? "w-[960px]"
-                        : item.name === "Videos"
-                          ? "w-[720px]"
-                          : "w-[480px]"
+                        : "w-[480px]"
                         } mt-2 bg-background border border-border rounded-lg shadow-lg opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-all duration-200 z-50`}
                     >
                       <div
-                        className={`grid ${item.name === "Products"
-                          ? "grid-cols-4"
-                          : item.name === "Videos"
-                            ? "grid-cols-3"
-                            : "grid-cols-2"
+                        className={`grid ${item.name === "Products" || item.name === "Videos"
+                          ? "grid-cols-4 grid-rows-6 grid-flow-col"
+                          : "grid-cols-2"
                           } gap-1 p-6`}
                       >
                         {item.dropdown.map((sub) => (
