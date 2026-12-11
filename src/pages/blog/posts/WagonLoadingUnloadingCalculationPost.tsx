@@ -33,7 +33,7 @@ export const WagonLoadingUnloadingCalculationPost: React.FC = () => (
             <span>•</span>
             <span>8 min read</span>
             <span>•</span>
-            <span className="bg-blue-600 px-2 py-1 rounded text-xs">
+            <span className="bg-[#0089B6] px-2 py-1 rounded text-xs">
               Rail Transport
             </span>
           </div>
@@ -93,7 +93,7 @@ export const WagonLoadingUnloadingCalculationPost: React.FC = () => (
             </div>
           </div>
           <div className="bg-gray-800 p-6 rounded-lg mb-8">
-            <h2 className="text-2xl font-bold text-blue-400 mb-4">
+            <h2 className="text-2xl font-bold text-[#0089B6] mb-4">
               Basic Details
             </h2>
             <ul className="list-disc list-inside text-gray-300 space-y-2">

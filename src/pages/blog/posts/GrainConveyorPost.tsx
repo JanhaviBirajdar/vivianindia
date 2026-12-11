@@ -29,7 +29,7 @@ export const GrainConveyorPost: React.FC = () => (
             <span>•</span>
             <span>10 min read</span>
             <span>•</span>
-            <span className="bg-blue-600 px-2 py-1 rounded text-xs">
+            <span className="bg-[#0089B6] px-2 py-1 rounded text-xs">
               Agricultural Equipment
             </span>
           </div>
@@ -58,7 +58,7 @@ export const GrainConveyorPost: React.FC = () => (
             </p>
           </div>
           <div className="bg-gray-800 p-6 rounded-lg mb-8">
-            <h2 className="text-2xl font-bold text-blue-400 mb-4">
+            <h2 className="text-2xl font-bold text-[#0089B6] mb-4">
               The Uses for Grain Conveyors
             </h2>
             <p className="text-gray-300 mb-4">

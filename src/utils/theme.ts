@@ -67,7 +67,7 @@ export const colorThemes: Record<string, ThemeConfig> = {
     name: "Light Theme",
     accent: { hue: 45, saturation: 91, lightness: 58, glow: 65 },
     secondary: { hue: 0, saturation: 0, lightness: 15 },
-    primary: { hue: 223, saturation: 84, lightness: 30, glow: 35 },
+    primary: { hue: 194.84, saturation: 100, lightness: 35.69, glow: 35.69 },
     bg1: { hue: 0, saturation: 0, lightness: 98 },
     bg2: { hue: 0, saturation: 0, lightness: 95 },
     bg3: { hue: 0, saturation: 0, lightness: 90 },

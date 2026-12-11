@@ -77,7 +77,7 @@ const navItems: NavItem[] = [
   { name: "About", href: "/about" },
   { name: "Products", dropdown: productItems },
   { name: "Videos", dropdown: videoItems },
-  { name: "Pricing", dropdown: pricingItems },
+  // { name: "Pricing", dropdown: pricingItems },
   { name: "Blog", href: "/blog" },
   { name: "Conveyor Guide", dropdown: guideItems },
   { name: "Contact", href: "/contact" },
@@ -148,22 +148,20 @@ export const Navbar: React.FC = () => {
                     </button>
 
                     <div
-                      className={`absolute left-1/2 transform -translate-x-1/2 ${
-                        item.name === "Products"
-                          ? "w-[960px]"
-                          : item.name === "Videos"
-                            ? "w-[720px]"
-                            : "w-[480px]"
-                      } mt-2 bg-background border border-border rounded-lg shadow-lg opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-all duration-200 z-50`}
+                      className={`absolute left-1/2 transform -translate-x-1/2 ${item.name === "Products"
+                        ? "w-[960px]"
+                        : item.name === "Videos"
+                          ? "w-[720px]"
+                          : "w-[480px]"
+                        } mt-2 bg-background border border-border rounded-lg shadow-lg opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-all duration-200 z-50`}
                     >
                       <div
-                        className={`grid ${
-                          item.name === "Products"
-                            ? "grid-cols-4"
-                            : item.name === "Videos"
-                              ? "grid-cols-3"
-                              : "grid-cols-2"
-                        } gap-1 p-6`}
+                        className={`grid ${item.name === "Products"
+                          ? "grid-cols-4"
+                          : item.name === "Videos"
+                            ? "grid-cols-3"
+                            : "grid-cols-2"
+                          } gap-1 p-6`}
                       >
                         {item.dropdown.map((sub) => (
                           <a
